@@ -5,107 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
   <link rel="manifest" href="manifest.json">
-  <title>العقل المتوهج — نظام الـ 5 دقائق v4</title>
+  <title>العقل المتوهج — نظام الـ 5 دقائق v4.1</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070d1a;
-      --card: #10192d;
-      --card-2: #17233d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #10b981;
-      --accent: #f59e0b;
-      --blue: #38bdf8;
-      --purple: #a78bfa;
-      --danger: #ef4444;
-      --border: #1e2d4a;
-      --radius: 16px;
+      --bg: #070d1a; --card: #10192d; --card-2: #17233d;
+      --text: #f8fafc; --muted: #94a3b8;
+      --primary: #10b981; --accent: #f59e0b; --blue: #38bdf8;
+      --purple: #a78bfa; --danger: #ef4444; --border: #1e2d4a; --radius: 16px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; font-family: 'Cairo', system-ui, sans-serif;
-      background: var(--bg); color: var(--text);
-      padding-bottom: 84px; min-height: 100vh;
-    }
+    body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 84px; min-height: 100vh; }
 
-    /* Sticky Compact Top Header */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 13, 26, 0.94); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); padding: 9px 12px;
-    }
-    .head-inner {
-      max-width: 720px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(7,13,26,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 9px 12px; }
+    .head-inner { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 6px; }
     .pills { display: flex; gap: 5px; align-items: center; font-size: 0.78rem; font-weight: 800; }
-    .pill {
-      background: var(--card); border: 1px solid var(--border);
-      padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
-    }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
     .pill.tokens { color: var(--accent); border-color: rgba(245,158,11,0.35); }
     .pill.streak { color: #fb7185; border-color: rgba(251,113,133,0.35); }
     .pill.boss-mini { color: #fca5a5; border-color: rgba(239,68,68,0.35); }
-    .icon-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 0.9rem;
-    }
+    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; }
     .icon-btn.active { border-color: var(--primary); color: var(--primary); background: rgba(16,185,129,0.12); }
 
-    /* Container & Views */
     .container { max-width: 720px; margin: 0 auto; padding: 12px 14px; }
     .view { display: none; animation: fadeIn 0.25s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
-    }
-    .card-title {
-      font-weight: 800; font-size: 0.98rem; margin: 0 0 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .card-title { font-weight: 800; font-size: 0.98rem; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .muted { color: var(--muted); font-size: 0.8rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     @media (max-width: 520px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 
-    input, textarea {
-      font-family: inherit; width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 0.88rem;
-    }
-    button {
-      font-family: inherit; cursor: pointer; border: none; border-radius: 12px;
-      font-weight: 800; transition: transform 0.1s, opacity 0.2s;
-    }
+    input, textarea { font-family: inherit; width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 0.88rem; }
+    button { font-family: inherit; cursor: pointer; border: none; border-radius: 12px; font-weight: 800; transition: transform 0.1s, opacity 0.2s; }
     button:active { transform: scale(0.96); }
     .btn { background: var(--primary); color: #052e20; padding: 10px 14px; font-size: 0.9rem; }
     .btn-accent { background: var(--accent); color: #1c1302; padding: 10px 14px; font-size: 0.9rem; }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 11px; font-size: 0.82rem; }
     .btn-outline.active { border-color: var(--primary); color: var(--primary); background: rgba(16,185,129,0.12); }
-    .btn-danger { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); padding: 6px 10px; font-size: 0.8rem; }
+    .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); padding: 7px 12px; font-size: 0.82rem; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    /* Glowing Brain Stage */
-    .brain-stage {
-      background: radial-gradient(circle at center, rgba(56,189,248,0.12) 0%, #070d1a 72%);
-      border: 1px solid var(--border); border-radius: 18px;
-      padding: 16px 12px 12px; text-align: center; margin-bottom: 10px; position: relative;
-    }
-    .brain-stage.diamond-frame {
-      border-color: var(--blue);
-      box-shadow: 0 0 22px rgba(56,189,248,0.28) inset, 0 0 18px rgba(56,189,248,0.22);
-    }
+    .brain-stage { background: radial-gradient(circle at center, rgba(56,189,248,0.12) 0%, #070d1a 72%); border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px 12px; text-align: center; margin-bottom: 10px; }
+    .brain-stage.diamond-frame { border-color: var(--blue); box-shadow: 0 0 22px rgba(56,189,248,0.28) inset, 0 0 18px rgba(56,189,248,0.22); }
     .brain-stage.breathing svg { animation: breathe 8s ease-in-out infinite; }
-    @keyframes breathe {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(56,189,248,0.3)); }
-      50% { transform: scale(1.05); filter: drop-shadow(0 0 22px rgba(56,189,248,0.75)); }
-    }
+    @keyframes breathe { 0%,100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(56,189,248,0.3)); } 50% { transform: scale(1.05); filter: drop-shadow(0 0 22px rgba(56,189,248,0.75)); } }
     .brain-stage svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
     .synapse { stroke: #334155; stroke-width: 2.2; opacity: 0.3; transition: stroke 0.5s, opacity 0.5s; }
     .synapse.lit { stroke: var(--blue); opacity: 1; }
@@ -113,112 +61,61 @@
     .node { fill: #1e293b; stroke: #475569; stroke-width: 2; transition: fill 0.5s, stroke 0.5s; }
     .node.lit { fill: var(--blue); stroke: #e0f2fe; }
     .node.gold { fill: var(--accent); stroke: #fef3c7; }
-    .brain-evo-tag {
-      display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 800; background: rgba(56,189,248,0.14); color: var(--blue); border: 1px solid rgba(56,189,248,0.3);
-    }
+    .brain-evo-tag { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(56,189,248,0.14); color: var(--blue); border: 1px solid rgba(56,189,248,0.3); }
 
-    /* Timer */
-    .timer-display {
-      font-size: 2.9rem; font-weight: 900; text-align: center;
-      color: var(--accent); font-variant-numeric: tabular-nums; margin: 4px 0 6px; letter-spacing: 1px;
-    }
-
-    /* Progress & HP Multi-Bar */
+    .timer-display { font-size: 2.9rem; font-weight: 900; text-align: center; color: var(--accent); font-variant-numeric: tabular-nums; margin: 4px 0 6px; }
     .progress-bar { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.35s ease; }
     .hp-bar { height: 12px; background: #1e293b; border-radius: 999px; overflow: hidden; border: 1px solid rgba(239,68,68,0.35); margin: 6px 0; }
     .hp-fill { height: 100%; background: linear-gradient(90deg, #dc2626, #f97316); transition: width 0.35s ease; }
     .boss-card { background: linear-gradient(135deg, #270e17 0%, #10192d 70%); border-color: rgba(239,68,68,0.45); }
     .boss-card.defeated { background: linear-gradient(135deg, #064e3b 0%, #10192d 70%); border-color: var(--primary); }
-    .shake { animation: shakeAnim 0.3s ease; }
-    @keyframes shakeAnim { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-3px)} }
 
-    /* Chips & Squares */
     .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
-    .chip {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; cursor: pointer;
-    }
+    .chip { background: var(--card-2); color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; cursor: pointer; }
     .chip.active { background: rgba(16,185,129,0.2); border-color: var(--primary); color: #6ee7b7; }
     .squares-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; }
-    .sq {
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 3px; text-align: center; cursor: pointer; user-select: none;
-    }
+    .sq { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 7px 3px; text-align: center; cursor: pointer; user-select: none; }
     .sq:active { transform: scale(0.92); }
     .sq.done { background: linear-gradient(135deg, #10b981, #059669); border-color: #34d399; color: #052e20; font-weight: 900; }
     .sq.rem { border-style: dashed; border-color: var(--accent); }
     .sq.rem.done { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1302; }
 
-    /* Heatmap (GitHub style 30 days) */
     .heatmap { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 6px; }
-    .hm-cell {
-      aspect-ratio: 1; border-radius: 5px; background: #162036; border: 1px solid #1e2d4a;
-      display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--muted);
-    }
+    .hm-cell { aspect-ratio: 1; border-radius: 5px; background: #162036; border: 1px solid #1e2d4a; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--muted); }
     .hm-l1 { background: #064e3b; color: #a7f3d0; }
     .hm-l2 { background: #059669; color: #fff; }
-    .hm-l3 { background: #10b981; color: #052e20; font-weight: 900; box-shadow: 0 0 8px rgba(16,185,129,0.5); }
+    .hm-l3 { background: #10b981; color: #052e20; font-weight: 900; }
 
-    /* Stats & Rewards */
     .stat-box { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
     .stat-val { font-size: 1.15rem; font-weight: 900; color: var(--primary); }
     .stat-lbl { font-size: 0.72rem; color: var(--muted); }
-    .reward-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 9px 11px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
-    }
+    .reward-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: rgba(7, 13, 26, 0.96); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); max-width: 720px; margin: 0 auto;
-    }
-    .nav-item {
-      padding: 9px 4px; text-align: center; font-size: 0.72rem; font-weight: 700;
-      color: var(--muted); cursor: pointer; position: relative;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: rgba(7,13,26,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); max-width: 720px; margin: 0 auto; }
+    .nav-item { padding: 9px 4px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); cursor: pointer; }
     .nav-item .ni-icon { font-size: 1.15rem; display: block; margin-bottom: 1px; }
     .nav-item.active { color: var(--primary); }
     .nav-item.locked { opacity: 0.45; }
 
-    /* Quiet Respectful Dhikr Modal */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(3, 7, 18, 0.85); backdrop-filter: blur(6px);
-      z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(3,7,18,0.85); backdrop-filter: blur(6px); z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.show { display: flex; }
-    .modal-box {
-      width: min(100%, 420px); background: #0f172a;
-      border: 1px solid var(--primary); border-radius: 20px; padding: 20px; text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    }
+    .modal-box { width: min(100%, 420px); background: #0f172a; border: 1px solid var(--primary); border-radius: 20px; padding: 20px; text-align: center; }
     .dhikr-text { font-size: 1.12rem; font-weight: 800; line-height: 1.75; color: #f8fafc; margin: 12px 0; }
-    .toast-mini {
-      position: fixed; top: 62px; left: 50%; transform: translateX(-50%) translateY(-150%);
-      background: #064e3b; border: 1px solid var(--primary); color: #fff;
-      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
-      z-index: 110; transition: transform 0.25s ease; white-space: nowrap;
-    }
+    .toast-mini { position: fixed; top: 62px; left: 50%; transform: translateX(-50%) translateY(-150%); background: #064e3b; border: 1px solid var(--primary); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; z-index: 110; transition: transform 0.25s ease; white-space: nowrap; }
     .toast-mini.show { transform: translateX(-50%) translateY(0); }
-    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
   </style>
 </head>
 <body>
 
-<canvas id="confettiCanvas"></canvas>
 <div class="toast-mini" id="miniToast">✅ +5 دقائق</div>
 
-<!-- Top Sticky Header -->
 <header>
   <div class="head-inner">
     <div class="brand">🧠 العقل المتوهج</div>
     <div class="pills">
       <div class="pill tokens">🪙 <span id="hTokens">0</span></div>
-      <div class="pill streak" title="سلسلة الأيام">🔥 <span id="hStreak">0</span></div>
+      <div class="pill streak">🔥 <span id="hStreak">0</span></div>
       <div class="pill boss-mini" id="hBossMini">⚔️ 0د</div>
       <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="الصوت">🔊</button>
       <button class="icon-btn" id="quietBtn" onclick="toggleQuietMode()" title="وضع الهدوء العميق">🧘</button>
@@ -228,9 +125,8 @@
 
 <div class="container">
 
-  <!-- TAB 1: FOCUS (Clean & Calm) -->
+  <!-- TAB 1: FOCUS -->
   <section class="view active" id="view-focus">
-    <!-- Daily Energy Calibration -->
     <div class="card" style="padding:10px 12px;">
       <div class="btn-row" style="justify-content:space-between;">
         <span class="muted" style="font-weight:700;">طاقتك النهاردة:</span>
@@ -242,10 +138,8 @@
       </div>
     </div>
 
-    <!-- Glowing Brain Visual -->
     <div class="brain-stage" id="brainStage">
-      <svg viewBox="0 0 220 155" id="brainSvg">
-        <!-- Synapses (12 neural paths) -->
+      <svg viewBox="0 0 220 155">
         <line id="s1" class="synapse" x1="110" y1="125" x2="75" y2="95"/>
         <line id="s2" class="synapse" x1="110" y1="125" x2="145" y2="95"/>
         <line id="s3" class="synapse" x1="75" y1="95" x2="55" y2="62"/>
@@ -258,7 +152,6 @@
         <line id="s10" class="synapse" x1="145" y1="95" x2="110" y2="68"/>
         <line id="s11" class="synapse" x1="88" y1="38" x2="132" y2="38"/>
         <line id="s12" class="synapse" x1="110" y1="68" x2="110" y2="125"/>
-        <!-- Nodes -->
         <circle id="n1" class="node" cx="110" cy="125" r="8"/>
         <circle id="n2" class="node" cx="75" cy="95" r="9"/>
         <circle id="n3" class="node" cx="145" cy="95" r="9"/>
@@ -273,13 +166,11 @@
       <div class="progress-bar" style="max-width:260px; margin:6px auto 0;"><div class="progress-fill" id="focusProjBar"></div></div>
     </div>
 
-    <!-- Next Micro-Step -->
     <div class="card" style="padding:10px 12px;">
-      <div class="muted" style="margin-bottom:4px;">📌 الخطوة التالية (عشان تبدأ في 3 ثواني من غير تفكير):</div>
+      <div class="muted" style="margin-bottom:4px;">📌 الخطوة التالية:</div>
       <input id="nextStepInput" placeholder="مثلاً: المحاضرة 3 — الدقيقة 14:20" oninput="saveNextStep()" />
     </div>
 
-    <!-- Smart Timer -->
     <div class="card">
       <div class="card-title">
         <span id="focusProjName">محاضرة تجريبية</span>
@@ -323,7 +214,6 @@
       <div class="chips" id="bossChips" style="margin-top:8px;"></div>
     </div>
 
-    <!-- Create Lecture -->
     <div class="card">
       <div class="card-title"><span>➕ إنشاء محاضرة / هدف جديد</span></div>
       <div class="grid-2" style="margin-bottom:8px;">
@@ -336,11 +226,10 @@
       <button class="btn" onclick="createProject()">إنشاء وتقسيم تلقائي (5 د + الباقي)</button>
     </div>
 
-    <!-- Projects & Squares -->
     <div class="card">
       <div class="card-title">
         <span>📚 محاضراتك</span>
-        <button class="btn-danger" onclick="deleteProject()">🗑 حذف</button>
+        <button class="btn-danger" onclick="deleteProject()">🗑 حذف المحاضرة (يخصم التوكنز)</button>
       </div>
       <div class="chips" id="projChips" style="margin-bottom:10px;"></div>
       <div class="squares-grid" id="squaresGrid"></div>
@@ -359,17 +248,17 @@
     <div class="card">
       <div class="card-title"><span>➕ أضف مكافأة خاصة بك</span></div>
       <div class="grid-2" style="margin-bottom:8px;">
-        <input id="nrName" placeholder="اسم المكافأة (مثلاً: خروجة)" />
+        <input id="nrName" placeholder="اسم المكافأة" />
         <input id="nrCost" type="number" min="10" value="60" placeholder="التكلفة بالتوكنز" />
       </div>
       <button class="btn-accent" onclick="addCustomReward()">إضافة للمتجر</button>
     </div>
   </section>
 
-  <!-- TAB 4: STATS, HEATMAP, TROPHIES & BACKUP -->
+  <!-- TAB 4: STATS, TROPHIES, BACKUP & FULL RESET -->
   <section class="view" id="view-stats">
     <div class="card">
-      <div class="card-title"><span>📊 ملخصك التراكمي</span></div>
+      <div class="card-title"><span>📊 ملخصك الحقيقي</span></div>
       <div class="grid-4">
         <div class="stat-box"><div class="stat-val" id="stTotalMins">0 د</div><div class="stat-lbl">إجمالي المذاكرة</div></div>
         <div class="stat-box"><div class="stat-val" id="stBestDay" style="color:var(--accent);">0 د</div><div class="stat-lbl">الرقم القياسي</div></div>
@@ -379,10 +268,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">
-        <span>🟩 خريطة الالتزام (آخر 30 يوم)</span>
-        <span class="muted">اليوم منوّر بالأخضر</span>
-      </div>
+      <div class="card-title"><span>🟩 خريطة الالتزام (آخر 30 يوم)</span></div>
       <div class="heatmap" id="heatmap"></div>
     </div>
 
@@ -392,18 +278,19 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>💾 حماية البيانات (النسخ الاحتياطي)</span></div>
+      <div class="card-title"><span>💾 النسخ الاحتياطي وإعادة الضبط</span></div>
       <div class="btn-row">
         <button class="btn-outline" onclick="exportBackup()">⬇ حفظ نسخة (JSON)</button>
         <button class="btn-outline" onclick="document.getElementById('importFile').click()">⬆ استرجاع نسخة</button>
         <input id="importFile" type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
       </div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+      <button class="btn-danger" style="width:100%;" onclick="fullFactoryReset()">⚠️ إعادة كل شيء من الأول (حذف كامل للبيانات)</button>
     </div>
   </section>
 
 </div>
 
-<!-- Bottom Navigation (Anti-Tinkering lock during timer) -->
 <nav class="bottom-nav">
   <div class="nav-item active" data-tab="focus" onclick="switchTab('focus')"><span class="ni-icon">🧠</span>التركيز</div>
   <div class="nav-item" data-tab="battle" onclick="switchTab('battle')"><span class="ni-icon">⚔️</span>المعركة</div>
@@ -411,19 +298,11 @@
   <div class="nav-item" data-tab="stats" onclick="switchTab('stats')"><span class="ni-icon">📊</span>الإحصائيات</div>
 </nav>
 
-<!-- Calm Dhikr / Victory Modal -->
 <div class="modal-bg" id="dhikrModal">
   <div class="modal-box">
-    <div style="font-size:1.5rem;" id="mIcon">🌿</div>
+    <div style="font-size:1.5rem;">🌿</div>
     <div style="font-weight:900; color:var(--primary); margin-top:4px;" id="mTitle">الحمد لله على التوفيق</div>
     <div class="dhikr-text" id="mDhikr">اللهم صلِّ وسلم وبارك على نبينا محمد ﷺ</div>
-    <div id="mQualityWrap" style="display:none; margin-bottom:12px;">
-      <div class="muted" style="margin-bottom:6px;">تقييم جودة تركيزك في الجلسة:</div>
-      <div class="btn-row" style="justify-content:center;">
-        <button class="btn-outline" onclick="rateSession('high')">🔥 ناري</button>
-        <button class="btn-outline" onclick="rateSession('mid')">👍 كويس</button>
-      </div>
-    </div>
     <div id="mTrophyWrap" style="display:none; margin-bottom:10px;">
       <input id="trophyNoteInput" placeholder="اكتب جملة فخر لنفسك (5 كلمات)" />
     </div>
@@ -435,6 +314,7 @@
 </div>
 
 <script>
+const STORAGE_KEY = 'glowing_brain_v41';
 const DHIKR_LIST = [
   'اللهم صلِّ وسلم وبارك على نبينا محمد ﷺ',
   'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',
@@ -442,34 +322,31 @@ const DHIKR_LIST = [
   'سبحان الله وبحمده، سبحان الله العظيم'
 ];
 
-const DEFAULT_BOSSES = [
-  { id: 'b1', name: 'التسويف', maxHp: 60, dmg: 0, story: 'عدو البدايات الأول.. بيأجل كل خطوة لبكرة. كل 5 دقايق بتكسره!' },
-  { id: 'b2', name: 'التشتت', maxHp: 120, dmg: 0, story: 'بيخطف عينك ومخك وسط الشرح.. ثبّت نظرك واهزمه!' },
-  { id: 'b3', name: 'السكرول اللانهائي', maxHp: 150, dmg: 0, story: 'بيسرق ساعاتك في فيديوهات فاضية.. قفّل عليه بالتركيز!' },
-  { id: 'b4', name: 'الكسل', maxHp: 180, dmg: 0, story: 'بيقنعك ترتاح وأنت لسه ما بدأتش.. أول 5 دقايق بتسحقه!' },
-  { id: 'b5', name: 'فقدان الأمل', maxHp: 240, dmg: 0, story: 'بيهمسلك إنك مش هتلحق.. استمرارك النهاردة هو الرد القاطع!' }
-];
-
-const DEFAULT_REWARDS = [
-  { id: 'r1', name: '☕ كوب نسكافيه / مشروب تحبه', cost: 30, type: 'normal' },
-  { id: 'r2', name: '🧘 استراحة 10 دقائق', cost: 40, type: 'normal' },
-  { id: 'r3', name: '🎮 ماتش PES', cost: 100, type: 'normal' },
-  { id: 'r4', name: '💎 الإطار الماسي للعقل المتوهج', cost: 800, type: 'diamond' }
-];
-
-const todayKey = () => new Date().toISOString().slice(0, 10);
-
-let state = JSON.parse(localStorage.getItem('glowing_brain_v4') || 'null') || {
-  tokens: 0, totalMinsEver: 0, dhikrCount: 0, combo: 0,
-  streak: 0, lastActiveDate: null, shields: 1,
-  soundOn: true, quietMode: false, energy: 'med',
-  diamondUnlocked: false, nextStep: '',
-  dailyLog: {}, bestDayMins: 0, trophies: [],
-  activeProjId: 'p1', activeBossId: 'b1', season: 1,
-  bosses: DEFAULT_BOSSES,
-  rewards: DEFAULT_REWARDS,
-  projects: [{ id: 'p1', title: 'محاضرة تجريبية (ساعة)', totalMinutes: 60, blocks: buildBlocks(60), done: [] }]
-};
+function getDefaultState() {
+  return {
+    tokens: 0, totalMinsEver: 0, dhikrCount: 0, combo: 0,
+    streak: 0, lastActiveDate: null, shields: 1,
+    soundOn: true, quietMode: false, energy: 'med',
+    diamondUnlocked: false, nextStep: '',
+    dailyLog: {}, bestDayMins: 0, trophies: [],
+    activeProjId: 'p1', activeBossId: 'b1',
+    bosses: [
+      { id: 'b1', name: 'التسويف', maxHp: 60, dmg: 0, story: 'عدو البدايات الأول.. كل 5 دقايق بتكسره!' },
+      { id: 'b2', name: 'التشتت', maxHp: 120, dmg: 0, story: 'بيخطف عينك ومخك وسط الشرح.. ثبّت نظرك واهزمه!' },
+      { id: 'b3', name: 'السكرول اللانهائي', maxHp: 150, dmg: 0, story: 'بيسرق ساعاتك في فيديوهات فاضية.. قفّل عليه بالتركيز!' },
+      { id: 'b4', name: 'الكسل', maxHp: 180, dmg: 0, story: 'بيقنعك ترتاح وأنت لسه ما بدأتش.. أول 5 دقايق بتسحقه!' },
+      { id: 'b5', name: 'فقدان الأمل', maxHp: 240, dmg: 0, story: 'استمرارك النهاردة هو الرد القاطع عليه!' }
+    ],
+    rewards: [
+      { id: 'r1', name: '☕ كوب نسكافيه / مشروب تحبه', cost: 30, type: 'normal' },
+      { id: 'r2', name: '🧘 استراحة 10 دقائق', cost: 40, type: 'normal' },
+      { id: 'r3', name: '🎮 ماتش PES', cost: 100, type: 'normal' },
+      { id: 'r4', name: '💎 الإطار الماسي للعقل المتوهج', cost: 800, type: 'diamond' }
+    ],
+    // ledger[idx] = { mins, tokens, date, bossId }
+    projects: [{ id: 'p1', title: 'محاضرة تجريبية (ساعة)', totalMinutes: 60, blocks: buildBlocks(60), done: [], ledger: {} }]
+  };
+}
 
 function buildBlocks(m) {
   const arr = [];
@@ -477,121 +354,130 @@ function buildBlocks(m) {
   if (m % 5 > 0) arr.push(m % 5);
   return arr;
 }
-function save() { localStorage.setItem('glowing_brain_v4', JSON.stringify(state)); }
-function getProj() { return state.projects.find(p => p.id === state.activeProjId) || state.projects[0]; }
-function getBoss() { return state.bosses.find(b => b.id === state.activeBossId) || state.bosses[0]; }
 
-/* Web Audio (Zero Music — short crisp cues) */
+const todayKey = () => new Date().toISOString().slice(0, 10);
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || getDefaultState();
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function getProj() { return state.projects.find(p => p.id === state.activeProjId) || state.projects[0]; }
+function getBoss(id) { return state.bosses.find(b => b.id === (id || state.activeBossId)) || state.bosses[0]; }
+
+/* FULL FACTORY RESET */
+function fullFactoryReset() {
+  if (!confirm('متأكد إنك عايز تمسح كل المحاضرات والتوكنز والإنجازات وتبدأ من الصفر تماماً؟')) return;
+  if (!confirm('تأكيد أخير: لا يمكن التراجع بعد الحذف!')) return;
+  stopTimer();
+  localStorage.removeItem(STORAGE_KEY);
+  state = getDefaultState();
+  save();
+  render();
+  switchTab('focus');
+  showMiniToast('🔄 تم إعادة كل شيء من الصفر');
+}
+
+/* Recompute best day strictly from dailyLog */
+function recomputeBestDay() {
+  const vals = Object.values(state.dailyLog).filter(v => v > 0);
+  state.bestDayMins = vals.length ? Math.max(...vals) : 0;
+}
+
+/* Undo one block strictly (Anti-Cheat) */
+function revokeBlock(proj, idx) {
+  const entry = (proj.ledger && proj.ledger[idx]) || { mins: proj.blocks[idx] || 0, tokens: 10, date: todayKey(), bossId: state.activeBossId };
+  state.tokens = Math.max(0, state.tokens - entry.tokens);
+  state.totalMinsEver = Math.max(0, state.totalMinsEver - entry.mins);
+  state.combo = 0;
+
+  if (state.dailyLog[entry.date]) {
+    state.dailyLog[entry.date] = Math.max(0, state.dailyLog[entry.date] - entry.mins);
+    if (state.dailyLog[entry.date] === 0) delete state.dailyLog[entry.date];
+  }
+  recomputeBestDay();
+
+  // Revert Boss HP & trophy if boss drops below maxHp
+  const boss = getBoss(entry.bossId);
+  if (boss) {
+    const wasDefeated = boss.dmg >= boss.maxHp;
+    boss.dmg = Math.max(0, boss.dmg - entry.mins);
+    if (wasDefeated && boss.dmg < boss.maxHp) {
+      state.tokens = Math.max(0, state.tokens - 80); // Remove victory bonus
+      const tIdx = state.trophies.findIndex(t => t.bossId === boss.id);
+      if (tIdx !== -1) state.trophies.splice(tIdx, 1);
+    }
+  }
+  if (proj.ledger) delete proj.ledger[idx];
+}
+
 function playTone(type) {
   if (!state.soundOn || state.quietMode) return;
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator(), g = ctx.createGain();
+    const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
     osc.connect(g); g.connect(ctx.destination);
     if (type === 'tick') {
-      osc.type = 'sine'; osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(300, now + 0.07);
+      osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(300, now + 0.07);
       g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
       osc.start(now); osc.stop(now + 0.08);
     } else if (type === 'barBreak') {
-      osc.type = 'triangle'; osc.frequency.setValueAtTime(660, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
       g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
       osc.start(now); osc.stop(now + 0.18);
     }
   } catch {}
 }
-function buzz(pattern) { if (!state.quietMode && navigator.vibrate) navigator.vibrate(pattern); }
+function buzz(p) { if (!state.quietMode && navigator.vibrate) navigator.vibrate(p); }
 
-/* Navigation & Anti-Tinkering Lock */
 function switchTab(tab) {
-  if (timerId && (tab === 'shop' || tab === 'battle')) {
-    return showMiniToast('🔒 ركّز لحد ما يخلص المؤقت أو وقّفه الأول!');
-  }
+  if (timerId && (tab === 'shop' || tab === 'battle')) return showMiniToast('🔒 ركّز لحد ما يخلص المؤقت أو وقّفه الأول!');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + tab).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
   render();
 }
-
 function toggleSound() { state.soundOn = !state.soundOn; save(); render(); }
-function toggleQuietMode() { state.quietMode = !state.quietMode; save(); render(); showMiniToast(state.quietMode ? '🧘 وضع الهدوء العميق مفعّل' : '✨ تم إيقاف الهدوء العميق'); }
+function toggleQuietMode() { state.quietMode = !state.quietMode; save(); render(); }
 function setEnergy(level) { state.energy = level; save(); render(); }
 function saveNextStep() { state.nextStep = document.getElementById('nextStepInput').value; save(); }
 
-/* Core Progress Engine */
 function updateStreak() {
   const tk = todayKey();
   if (state.lastActiveDate === tk) return;
-  if (!state.lastActiveDate) {
-    state.streak = 1;
-  } else {
+  if (!state.lastActiveDate) state.streak = 1;
+  else {
     const diffDays = Math.round((new Date(tk) - new Date(state.lastActiveDate)) / 86400000);
     if (diffDays === 1) state.streak += 1;
-    else if (diffDays === 2 && state.shields > 0) { state.shields -= 1; state.streak += 1; showMiniToast('🛡️ درع السلسلة حماك النهاردة!'); }
+    else if (diffDays === 2 && state.shields > 0) { state.shields -= 1; state.streak += 1; }
     else state.streak = 1;
   }
   state.lastActiveDate = tk;
 }
 
-function addMinutesLog(mins) {
-  const tk = todayKey();
-  state.dailyLog[tk] = (state.dailyLog[tk] || 0) + mins;
-  if (state.dailyLog[tk] > state.bestDayMins) state.bestDayMins = state.dailyLog[tk];
-  state.totalMinsEver += mins;
-  updateStreak();
-}
-
-function completeNextSquare() {
-  const proj = getProj();
-  for (let i = 0; i < proj.blocks.length; i++) {
-    if (!proj.done.includes(i)) {
-      proj.done.push(i);
-      onBlockDone(proj, proj.blocks[i]);
-      save(); render();
-      return;
-    }
-  }
-  openDhikrModal('🎉 أتممت المحاضرة بالكامل!', DHIKR_LIST[2], false, false);
-}
-
-function toggleSquare(idx) {
-  const proj = getProj();
-  const pos = proj.done.indexOf(idx);
-  if (pos === -1) {
-    proj.done.push(idx);
-    onBlockDone(proj, proj.blocks[idx]);
-  } else {
-    proj.done.splice(pos, 1);
-    const boss = getBoss();
-    if (boss) boss.dmg = Math.max(0, boss.dmg - proj.blocks[idx]);
-    state.combo = 0;
-  }
-  save(); render();
-}
-
 let pendingTrophyBoss = null;
-function onBlockDone(proj, mins) {
+function onBlockDone(proj, idx) {
+  const mins = proj.blocks[idx];
+  const tk = todayKey();
   state.combo += 1;
   const mult = state.energy === 'high' ? 1.5 : 1;
   const isCrit = state.combo % 3 === 0;
   const tokenGain = Math.round((isCrit ? 20 : 10) * mult);
-  state.tokens += tokenGain;
-  addMinutesLog(mins);
 
-  // Damage boss
+  state.tokens += tokenGain;
+  state.totalMinsEver += mins;
+  state.dailyLog[tk] = (state.dailyLog[tk] || 0) + mins;
+  recomputeBestDay();
+  updateStreak();
+
   const boss = getBoss();
+  if (!proj.ledger) proj.ledger = {};
+  proj.ledger[idx] = { mins, tokens: tokenGain, date: tk, bossId: boss.id };
+
   const oldBarsLeft = Math.ceil(Math.max(0, boss.maxHp - boss.dmg) / 30);
   boss.dmg = Math.min(boss.maxHp, boss.dmg + mins);
   const newBarsLeft = Math.ceil(Math.max(0, boss.maxHp - boss.dmg) / 30);
 
   if (boss.dmg >= boss.maxHp) {
-    pendingTrophyBoss = boss.name;
+    pendingTrophyBoss = boss;
     state.tokens += 80;
-    setTimeout(() => {
-      openDhikrModal(`🏆 انتصرت على «${boss.name}»! (+80 🪙)`, DHIKR_LIST[0], false, true);
-    }, 900); // Quiet pause before sacred text
+    setTimeout(() => openDhikrModal(`🏆 انتصرت على «${boss.name}»! (+80 🪙)`, DHIKR_LIST[0], true), 800);
   } else if (newBarsLeft < oldBarsLeft) {
     playTone('barBreak'); buzz([40, 30, 70]);
     showMiniToast(`💥 فجّرت شريط صحة لـ ${boss.name}! (+${tokenGain} 🪙)`);
@@ -599,34 +485,57 @@ function onBlockDone(proj, mins) {
     playTone('tick'); buzz(isCrit ? [35, 25, 60] : 25);
     showMiniToast(isCrit ? `🔥 Combo x${state.combo}! +${tokenGain} 🪙` : `✅ +${mins} د • +${tokenGain} 🪙`);
   }
-
-  // Every 12 blocks (1 hour) respectful dhikr card
-  if (proj.done.length % 12 === 0 && !state.quietMode) {
-    setTimeout(() => openDhikrModal('🌿 ساعة تركيز مباركة', DHIKR_LIST[Math.floor(Math.random() * DHIKR_LIST.length)], true, false), 1000);
-  }
 }
 
-/* Modal & Dhikr */
-function openDhikrModal(title, dhikr, showQuality, showTrophy) {
+function toggleSquare(idx) {
+  const proj = getProj();
+  const pos = proj.done.indexOf(idx);
+  if (pos === -1) {
+    proj.done.push(idx);
+    onBlockDone(proj, idx);
+  } else {
+    proj.done.splice(pos, 1);
+    revokeBlock(proj, idx);
+    showMiniToast('↩️ تم إلغاء المربع وخصم التوكنز والدقائق');
+  }
+  save(); render();
+}
+
+function completeNextSquare() {
+  const proj = getProj();
+  for (let i = 0; i < proj.blocks.length; i++) {
+    if (!proj.done.includes(i)) {
+      proj.done.push(i);
+      onBlockDone(proj, i);
+      save(); render();
+      return;
+    }
+  }
+  openDhikrModal('🎉 أتممت المحاضرة بالكامل!', DHIKR_LIST[2], false);
+}
+
+function deleteProject() {
+  if (state.projects.length <= 1) return alert('لازم يفضل فيه محاضرة واحدة.');
+  if (!confirm('حذف المحاضرة الحالية؟ سيتم خصم كل التوكنز والإنجازات المكتسبة منها!')) return;
+  const proj = getProj();
+  [...proj.done].forEach(idx => revokeBlock(proj, idx));
+  state.projects = state.projects.filter(p => p.id !== state.activeProjId);
+  state.activeProjId = state.projects[0].id;
+  save(); render();
+  showMiniToast('🗑 تم حذف المحاضرة وخصم جميع توكناتها');
+}
+
+function openDhikrModal(title, dhikr, showTrophy) {
   document.getElementById('mTitle').textContent = title;
   document.getElementById('mDhikr').textContent = dhikr;
-  document.getElementById('mQualityWrap').style.display = showQuality ? 'block' : 'none';
   document.getElementById('mTrophyWrap').style.display = showTrophy ? 'block' : 'none';
   document.getElementById('dhikrModal').classList.add('show');
 }
-function countDhikrTap() {
-  state.dhikrCount += 3; save(); render();
-  showMiniToast('🌿 تقبّل الله منك (+3 صلاة على النبي ﷺ)');
-}
-function rateSession(q) {
-  if (q === 'high') { state.tokens += 15; showMiniToast('🔥 بونص تركيز ناري +15 🪙'); }
-  document.getElementById('mQualityWrap').style.display = 'none';
-  save(); render();
-}
+function countDhikrTap() { state.dhikrCount += 3; save(); render(); showMiniToast('🌿 تقبّل الله منك (+3 صلاة على النبي ﷺ)'); }
 function closeModal() {
   if (pendingTrophyBoss) {
     const note = document.getElementById('trophyNoteInput').value.trim() || 'كسبت المعركة بإصراري!';
-    state.trophies.unshift({ name: pendingTrophyBoss, date: todayKey(), note });
+    state.trophies.unshift({ bossId: pendingTrophyBoss.id, name: pendingTrophyBoss.name, date: todayKey(), note });
     document.getElementById('trophyNoteInput').value = '';
     pendingTrophyBoss = null;
     save(); render();
@@ -634,21 +543,13 @@ function closeModal() {
   document.getElementById('dhikrModal').classList.remove('show');
 }
 
-/* Projects & Bosses */
 function createProject() {
   const title = document.getElementById('npTitle').value.trim() || 'محاضرة جديدة';
   const total = (parseInt(document.getElementById('npHrs').value, 10) || 0) * 60 + (parseInt(document.getElementById('npMins').value, 10) || 0);
   if (total <= 0) return alert('اكتب وقتاً أكبر من صفر.');
-  const p = { id: 'p_' + Date.now(), title, totalMinutes: total, blocks: buildBlocks(total), done: [] };
+  const p = { id: 'p_' + Date.now(), title, totalMinutes: total, blocks: buildBlocks(total), done: [], ledger: {} };
   state.projects.push(p); state.activeProjId = p.id;
   document.getElementById('npTitle').value = '';
-  save(); render(); showMiniToast(`تم إنشاء "${title}" (${p.blocks.length} مربع)`);
-}
-function deleteProject() {
-  if (state.projects.length <= 1) return alert('لازم يفضل فيه محاضرة واحدة.');
-  if (!confirm('حذف المحاضرة الحالية؟')) return;
-  state.projects = state.projects.filter(p => p.id !== state.activeProjId);
-  state.activeProjId = state.projects[0].id;
   save(); render();
 }
 function toggleAddBoss() { const el = document.getElementById('addBossBox'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
@@ -662,7 +563,6 @@ function addCustomBoss() {
   toggleAddBoss(); save(); render();
 }
 
-/* Shop */
 function buyReward(id) {
   const r = state.rewards.find(x => x.id === id);
   if (state.tokens < r.cost) return alert(`محتاج ${r.cost} توكن.`);
@@ -679,16 +579,9 @@ function addCustomReward() {
   save(); render();
 }
 
-/* Timer */
 let presetMins = 5, secondsLeft = 300, elapsed = 0, timerId = null;
-function setPreset(m) {
-  stopTimer(); presetMins = m; secondsLeft = m * 60; elapsed = 0;
-  document.getElementById('timerModeTxt').textContent = m === 5 ? '5 دقائق' : `${m} دقيقة (تلقائي كل 5 د)`;
-  updateTimerUI();
-}
-function updateTimerUI() {
-  document.getElementById('timerDisplay').textContent = `${String(Math.floor(secondsLeft/60)).padStart(2,'0')}:${String(secondsLeft%60).padStart(2,'0')}`;
-}
+function setPreset(m) { stopTimer(); presetMins = m; secondsLeft = m * 60; elapsed = 0; document.getElementById('timerModeTxt').textContent = m === 5 ? '5 دقائق' : `${m} دقيقة (تلقائي كل 5 د)`; updateTimerUI(); }
+function updateTimerUI() { document.getElementById('timerDisplay').textContent = `${String(Math.floor(secondsLeft/60)).padStart(2,'0')}:${String(secondsLeft%60).padStart(2,'0')}`; }
 function toggleTimer() {
   if (timerId) stopTimer();
   else {
@@ -702,42 +595,26 @@ function toggleTimer() {
     render();
   }
 }
-function stopTimer() {
-  if (timerId) clearInterval(timerId);
-  timerId = null;
-  document.getElementById('startBtn').textContent = '▶ ابدأ 5 د (بلا التزام)';
-  document.getElementById('brainStage').classList.remove('breathing');
-  render();
-}
+function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; document.getElementById('startBtn').textContent = '▶ ابدأ 5 د (بلا التزام)'; document.getElementById('brainStage').classList.remove('breathing'); render(); }
 function resetTimer() { stopTimer(); secondsLeft = presetMins * 60; elapsed = 0; updateTimerUI(); }
 
-/* Backup Export / Import */
 function exportBackup() {
   const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `glowing-brain-backup-${todayKey()}.json`;
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `glowing-brain-backup-${todayKey()}.json`; a.click();
 }
 function importBackup(e) {
   const file = e.target.files[0]; if (!file) return;
   const r = new FileReader();
-  r.onload = () => {
-    try { state = JSON.parse(r.result); save(); render(); showMiniToast('✅ تم استرجاع بياناتك بنجاح!'); }
-    catch { alert('ملف غير صالح.'); }
-  };
+  r.onload = () => { try { state = JSON.parse(r.result); save(); render(); showMiniToast('✅ تم استرجاع بياناتك!'); } catch { alert('ملف غير صالح.'); } };
   r.readAsText(file);
 }
 
 let mtTimer = null;
 function showMiniToast(msg) {
-  const el = document.getElementById('miniToast');
-  el.textContent = msg; el.classList.add('show');
-  if (mtTimer) clearTimeout(mtTimer);
-  mtTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  const el = document.getElementById('miniToast'); el.textContent = msg; el.classList.add('show');
+  if (mtTimer) clearTimeout(mtTimer); mtTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-/* Render Everything */
 function render() {
   const proj = getProj(), boss = getBoss();
   const bossLeft = Math.max(0, boss.maxHp - boss.dmg);
@@ -748,16 +625,8 @@ function render() {
   document.getElementById('soundBtn').textContent = state.soundOn ? '🔊' : '🔇';
   document.getElementById('quietBtn').classList.toggle('active', state.quietMode);
   document.getElementById('nextStepInput').value = state.nextStep || '';
-
   ['low','med','high'].forEach(k => document.getElementById('en-'+k).classList.toggle('active', state.energy === k));
 
-  // Nav lock visual
-  document.querySelectorAll('.nav-item').forEach(n => {
-    const lock = Boolean(timerId) && (n.dataset.tab === 'shop' || n.dataset.tab === 'battle');
-    n.classList.toggle('locked', lock);
-  });
-
-  // Glowing Brain Evolution & Charge
   const hrs = state.totalMinsEver / 60;
   const evo = hrs >= 60 ? '👑 العقل الأسطوري' : hrs >= 30 ? '⚡ عقل فائق' : hrs >= 10 ? '💠 عقل نشط' : '🧠 عقل مبتدئ';
   document.getElementById('brainEvoLabel').textContent = `${evo} • ${state.totalMinsEver} د إجمالي`;
@@ -769,50 +638,23 @@ function render() {
   document.getElementById('brainProjLabel').textContent = `شحن المحاضرة: ${pct}% (${doneMins}/${proj.totalMinutes} د)`;
   document.getElementById('focusProjBar').style.width = pct + '%';
 
-  const litSyn = Math.round((pct / 100) * 12);
-  const litNodes = Math.round((pct / 100) * 8);
-  const isGold = pct >= 90;
-  for (let i = 1; i <= 12; i++) {
-    const el = document.getElementById('s' + i);
-    el.classList.toggle('lit', i <= litSyn && !isGold);
-    el.classList.toggle('gold', i <= litSyn && isGold);
-  }
-  for (let i = 1; i <= 8; i++) {
-    const el = document.getElementById('n' + i);
-    el.classList.toggle('lit', i <= litNodes && !isGold);
-    el.classList.toggle('gold', i <= litNodes && isGold);
-  }
+  const litSyn = Math.round((pct / 100) * 12), litNodes = Math.round((pct / 100) * 8), isGold = pct >= 90;
+  for (let i = 1; i <= 12; i++) { const el = document.getElementById('s'+i); el.classList.toggle('lit', i<=litSyn&&!isGold); el.classList.toggle('gold', i<=litSyn&&isGold); }
+  for (let i = 1; i <= 8; i++) { const el = document.getElementById('n'+i); el.classList.toggle('lit', i<=litNodes&&!isGold); el.classList.toggle('gold', i<=litNodes&&isGold); }
 
-  // Boss Multi-Bar (30 min per bar)
-  const totalBars = Math.ceil(boss.maxHp / 30);
-  const leftBars = Math.ceil(bossLeft / 30);
-  const curBarHp = bossLeft === 0 ? 0 : (bossLeft % 30 || 30);
+  const totalBars = Math.ceil(boss.maxHp / 30), leftBars = Math.ceil(bossLeft / 30), curBarHp = bossLeft === 0 ? 0 : (bossLeft % 30 || 30);
   document.getElementById('bossCard').classList.toggle('defeated', bossLeft <= 0);
   document.getElementById('bossTitle').textContent = bossLeft <= 0 ? `🏆 ${boss.name} (مهزوم)` : `⚔️ ${boss.name}`;
   document.getElementById('bossStory').textContent = boss.story;
   document.getElementById('bossBarCount').textContent = `الأشرطة المتبقية: ${leftBars} / ${totalBars}`;
   document.getElementById('bossHpText').textContent = `${curBarHp} / 30 د (الشريط الحالي)`;
   document.getElementById('bossHpBar').style.width = `${(curBarHp / 30) * 100}%`;
-  document.getElementById('bossChips').innerHTML = state.bosses.map(b =>
-    `<div class="chip ${b.id===boss.id?'active':''}" onclick="state.activeBossId='${b.id}';save();render();">${b.dmg>=b.maxHp?'✅':'⚔️'} ${b.name}</div>`
-  ).join('');
+  document.getElementById('bossChips').innerHTML = state.bosses.map(b => `<div class="chip ${b.id===boss.id?'active':''}" onclick="state.activeBossId='${b.id}';save();render();">${b.dmg>=b.maxHp?'✅':'⚔️'} ${b.name}</div>`).join('');
 
-  // Projects & Squares
-  document.getElementById('projChips').innerHTML = state.projects.map(p =>
-    `<div class="chip ${p.id===proj.id?'active':''}" onclick="state.activeProjId='${p.id}';save();render();">${p.title} (${p.done.length}/${p.blocks.length})</div>`
-  ).join('');
-  document.getElementById('squaresGrid').innerHTML = proj.blocks.map((m, i) =>
-    `<div class="sq ${proj.done.includes(i)?'done':''} ${m<5?'rem':''}" onclick="toggleSquare(${i})">
-      <div style="font-size:0.68rem;opacity:0.8;">#${i+1}</div><div style="font-size:0.8rem;font-weight:800;">${m} د</div>
-    </div>`
-  ).join('');
+  document.getElementById('projChips').innerHTML = state.projects.map(p => `<div class="chip ${p.id===proj.id?'active':''}" onclick="state.activeProjId='${p.id}';save();render();">${p.title} (${p.done.length}/${p.blocks.length})</div>`).join('');
+  document.getElementById('squaresGrid').innerHTML = proj.blocks.map((m, i) => `<div class="sq ${proj.done.includes(i)?'done':''} ${m<5?'rem':''}" onclick="toggleSquare(${i})"><div style="font-size:0.68rem;opacity:0.8;">#${i+1}</div><div style="font-size:0.8rem;font-weight:800;">${m} د</div></div>`).join('');
+  document.getElementById('shopList').innerHTML = state.rewards.map(r => `<div class="reward-row"><span>${r.name}</span><button class="btn-outline" onclick="buyReward('${r.id}')">${r.type==='diamond'&&state.diamondUnlocked?'مفعّل ✓':`شراء (${r.cost} 🪙)`}</button></div>`).join('');
 
-  // Shop
-  document.getElementById('shopList').innerHTML = state.rewards.map(r =>
-    `<div class="reward-row"><span>${r.name}</span><button class="btn-outline" onclick="buyReward('${r.id}')">${r.type==='diamond'&&state.diamondUnlocked?'مفعّل ✓':`شراء (${r.cost} 🪙)`}</button></div>`
-  ).join('');
-
-  // Stats & Heatmap
   document.getElementById('stTotalMins').textContent = `${state.totalMinsEver} د`;
   document.getElementById('stBestDay').textContent = `${state.bestDayMins} د`;
   document.getElementById('stDhikrCount').textContent = state.dhikrCount;
@@ -826,7 +668,6 @@ function render() {
     hm.push(`<div class="hm-cell ${cls}" title="${dt}: ${mins} د">${mins > 0 ? mins : ''}</div>`);
   }
   document.getElementById('heatmap').innerHTML = hm.join('');
-
   document.getElementById('trophyWall').innerHTML = state.trophies.length
     ? state.trophies.map(t => `<div class="reward-row" style="flex-direction:column;align-items:flex-start;"><div>🏆 <b>${t.name}</b> <span class="muted">(${t.date})</span></div><div class="muted" style="color:#e2e8f0;">"${t.note}"</div></div>`).join('')
     : 'لسه ما هزمتش أول عدو — ابدأ دلوقتي!';
